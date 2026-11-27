@@ -36,7 +36,7 @@ export function CaseStudyDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
@@ -44,7 +44,7 @@ export function CaseStudyDrawer({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="liquid-glass-elevated flex h-full w-full max-w-2xl flex-col overflow-hidden border-l border-white/15 sm:rounded-l-3xl"
+        className="liquid-glass-elevated flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl"
       >
         {/* Top Bar */}
         <div className="flex items-center justify-between gap-4 border-b border-white/[0.1] px-6 py-5 sm:px-8">
