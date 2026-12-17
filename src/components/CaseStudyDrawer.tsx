@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Check, Copy, X } from 'lucide-react';
+import { Check, Copy, ExternalLink, Github, X } from 'lucide-react';
 import type { WorkItem } from '../data/portfolioData';
 import { SystemDiagram } from './SystemDiagrams';
 
@@ -47,7 +47,7 @@ export function CaseStudyDrawer({
         className="liquid-glass-elevated flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl"
       >
         {/* Top Bar */}
-        <div className="flex items-center justify-between gap-4 border-b border-white/[0.1] px-6 py-5 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.1] px-6 py-5 sm:px-8">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#A1A1AA]">
             <span className="text-[#FAFAFA]">{item.indexLabel}</span>
             <span>{item.category === 'project' ? 'Project Case Study' : 'Peer-Reviewed Publication'}</span>
@@ -55,14 +55,30 @@ export function CaseStudyDrawer({
             <span className="tabular-nums">{item.year}</span>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close case study drawer"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 text-[#FAFAFA] transition-colors hover:bg-white hover:text-[#09090B]"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="flex items-center gap-2.5 shrink-0">
+            {item.githubUrl && (
+              <a
+                href={item.githubUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`Open ${item.title} on GitHub`}
+                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#FAFAFA] px-4 py-2 text-xs font-semibold text-[#09090B] whitespace-nowrap shrink-0 transition-colors hover:bg-white"
+              >
+                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>View on GitHub</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+            )}
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close case study drawer"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 text-[#FAFAFA] transition-colors hover:bg-white hover:text-[#09090B]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* Scrollable Drawer Content */}

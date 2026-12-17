@@ -139,13 +139,13 @@ export function DossierModal({
 
         {/* Scrollable Body */}
         <div className="flex-1 space-y-7 overflow-y-auto px-6 py-6 sm:px-8 sm:py-7">
-          {/* Executive Bio */}
+          {/* Career Objective / Profile Overview */}
           <div>
             <h3 className="font-mono text-xs tracking-[0.14em] text-[#A1A1AA]">
-              PROFILE OVERVIEW
+              CAREER OBJECTIVE
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-[#E4E4E7] sm:text-base">
-              {HERO_DATA.subHeadline}
+              {HERO_DATA.careerObjective}
             </p>
           </div>
 

@@ -4,6 +4,7 @@ import {
   CONTACT_CHANNELS,
   EDUCATION_ITEMS,
   LEADERSHIP_ROLES,
+  RESUME_FILE,
   SKILL_MODULES,
   WORK_EXPERIENCE,
   WORK_ITEMS,
@@ -19,11 +20,17 @@ import {
   resolveNavAction,
 } from './portfolioLogic';
 
-test('work items include exactly 2 projects and 2 peer-reviewed publications', () => {
+test('work items include 4 projects and 2 peer-reviewed publications with verified GitHub repos', () => {
   const counts = getWorkCounts(WORK_ITEMS);
-  assert.equal(counts.all, 4);
-  assert.equal(counts.project, 2);
+  assert.equal(counts.all, 6);
+  assert.equal(counts.project, 4);
   assert.equal(counts.publication, 2);
+
+  const auditor = findWorkItemById(WORK_ITEMS, 'hiliving-ai-auditor');
+  const roi = findWorkItemById(WORK_ITEMS, 'hiliving-marketing-roi');
+  assert.equal(auditor?.githubUrl, 'https://github.com/prathik0104/Hiliving-AI-Auditor');
+  assert.equal(roi?.githubUrl, 'https://github.com/prathik0104/hiliving-marketing-roi');
+  assert.equal(RESUME_FILE.url, '/assets/aistudio/PRATHIK_RESUME_58a17897.pdf');
 });
 
 test('filterWorkItems filters accurately by category', () => {
@@ -31,13 +38,13 @@ test('filterWorkItems filters accurately by category', () => {
   const publications = filterWorkItems(WORK_ITEMS, 'publication');
   const all = filterWorkItems(WORK_ITEMS, 'all');
 
-  assert.equal(projects.length, 2);
+  assert.equal(projects.length, 4);
   assert.ok(projects.every((item) => item.category === 'project'));
 
   assert.equal(publications.length, 2);
   assert.ok(publications.every((item) => item.category === 'publication'));
 
-  assert.equal(all.length, 4);
+  assert.equal(all.length, 6);
 });
 
 test('findWorkItemById returns matching item or null', () => {

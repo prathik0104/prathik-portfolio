@@ -91,9 +91,14 @@ export function LeadershipImpact() {
                   <p className="font-mono text-[11px] text-[#A1A1AA]">
                     ACTIVE COMMITTEES
                   </p>
-                  <p className="mt-2 font-mono text-xs leading-relaxed text-[#E4E4E7]">
-                    {item.committees.join(' · ')}
-                  </p>
+                  <ul className="mt-3 space-y-2.5">
+                    {item.committees.map((committee) => (
+                      <li key={committee.name} className="text-xs leading-relaxed text-[#A1A1AA]">
+                        <span className="font-medium text-[#FAFAFA]">{committee.name}:</span>{' '}
+                        {committee.detail}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </GlassCard>

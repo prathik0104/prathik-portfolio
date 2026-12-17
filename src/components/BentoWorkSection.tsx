@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import { WORK_ITEMS, type WorkItem } from '../data/portfolioData';
 import { filterWorkItems, getWorkCounts, type WorkFilter } from '../utils/portfolioLogic';
 import { GlassCard } from './GlassCard';
@@ -46,7 +46,7 @@ export function BentoWorkSection({
             Featured Projects &amp; Peer-Reviewed Publications
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-            Applied agentic AI engineering, multi-model forecasting architectures, and published academic research. Select any card to inspect the full architectural dossier.
+            Production AI auditing platforms, real estate Marketing ROI apps, Power BI people analytics, and peer-reviewed research. Select any card to inspect the full case study or open its repository.
           </p>
         </div>
 
@@ -99,16 +99,17 @@ export function BentoWorkSection({
               key={item.id}
               className={`${spanClass} group flex flex-col transition-transform duration-200 hover:-translate-y-0.5`}
             >
-              <button
-                type="button"
-                onClick={() => onSelectWork(item)}
-                aria-label={`Inspect ${item.category === 'project' ? 'project' : 'publication'}: ${item.title}`}
-                className="flex h-full w-full cursor-pointer flex-col justify-between p-6 text-left sm:p-7"
-              >
-                <div>
+              <article className="flex h-full flex-col justify-between p-6 sm:p-7">
+                {/* Clickable Main Card Body -> Opens Case Study Modal */}
+                <button
+                  type="button"
+                  onClick={() => onSelectWork(item)}
+                  aria-label={`Inspect ${item.category === 'project' ? 'project' : 'publication'}: ${item.title}`}
+                  className="w-full cursor-pointer text-left"
+                >
                   {/* Quiet 1-line unboxed metadata header */}
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#A1A1AA]">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 font-mono text-xs text-[#A1A1AA]">
                       <span className="text-[#FAFAFA]">{item.indexLabel}</span>
                       <span>
                         {item.category === 'project' ? 'Project' : 'Publication'}
@@ -127,7 +128,7 @@ export function BentoWorkSection({
 
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#A1A1AA] transition-all duration-150 group-hover:border-white/30 group-hover:bg-white group-hover:text-[#09090B]"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#A1A1AA] transition-all duration-150 group-hover:border-white/30 group-hover:bg-white group-hover:text-[#09090B]"
                     >
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
@@ -148,10 +149,10 @@ export function BentoWorkSection({
                   <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
                     {item.summary}
                   </p>
-                </div>
+                </button>
 
-                {/* Unboxed Monospace Stack Footer */}
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+                {/* Footer: Tech Stack + GitHub Link + Case Study Action */}
+                <div className="mt-6 flex flex-col gap-4 border-t border-white/[0.08] pt-4">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[#D4D4D8]">
                     {item.techStack.map((tech, idx) => (
                       <span key={tech} className="inline-flex items-center gap-2">
@@ -164,11 +165,40 @@ export function BentoWorkSection({
                       </span>
                     ))}
                   </div>
-                  <span className="font-mono text-xs text-[#A1A1AA] transition-colors group-hover:text-[#FAFAFA]">
-                    Open Case Study →
-                  </span>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    {item.githubUrl ? (
+                      <a
+                        href={item.githubUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        aria-label={`View GitHub repository for ${item.title}`}
+                        className="inline-flex min-h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs font-medium text-[#FAFAFA] whitespace-nowrap shrink-0 transition-colors hover:border-white/35 hover:bg-white hover:text-[#09090B]"
+                      >
+                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>GitHub Repo</span>
+                        <ExternalLink className="h-3 w-3 opacity-75" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="font-mono text-[11px] text-[#A1A1AA]">
+                        {item.category === 'publication'
+                          ? 'Academic Publication'
+                          : item.diagramType === 'hr-people-analytics'
+                            ? 'Enterprise BI'
+                            : 'Applied AI System'}
+                      </span>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectWork(item)}
+                      className="cursor-pointer font-mono text-xs text-[#A1A1AA] whitespace-nowrap shrink-0 transition-colors hover:text-[#FAFAFA]"
+                    >
+                      Open Case Study →
+                    </button>
+                  </div>
                 </div>
-              </button>
+              </article>
             </GlassCard>
           );
         })}

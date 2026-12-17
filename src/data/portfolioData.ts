@@ -1,8 +1,10 @@
 export type WorkCategory = 'project' | 'publication';
 
 export type DiagramType =
+  | 'ai-voice-auditor'
+  | 'marketing-roi-funnel'
+  | 'hr-people-analytics'
   | 'legal-agentic-rag'
-  | 'movie-revenue-ensemble'
   | 'ijert-legal-paper'
   | 'scopus-aip-paper';
 
@@ -15,6 +17,7 @@ export interface WorkItem {
   year: string;
   venueOrContext: string;
   badgeText?: string;
+  githubUrl?: string;
   techStack: string[];
   summary: string;
   architectureNotes: string[];
@@ -66,13 +69,18 @@ export interface LeadershipRole {
   impact?: string;
 }
 
+export interface VolunteeringCommittee {
+  name: string;
+  detail: string;
+}
+
 export interface VolunteeringRole {
   id: string;
   organization: string;
   role: string;
   period: string;
   details: string;
-  committees?: string[];
+  committees?: VolunteeringCommittee[];
 }
 
 export interface ContactChannel {
@@ -85,7 +93,7 @@ export interface ContactChannel {
 }
 
 export const RESUME_FILE = {
-  url: '/assets/aistudio/PS_RESUME_c1396f7b.pdf',
+  url: '/assets/aistudio/PRATHIK_RESUME_58a17897.pdf',
   downloadName: 'PRATHIK_S_Resume.pdf',
 } as const;
 
@@ -94,19 +102,97 @@ export const HERO_DATA = {
   name: 'PRATHIK S',
   headline: 'Engineering AI Systems, Business Intelligence & Scalable Products.',
   subHeadline:
-    'B.Tech Computer Science (AI & ML) graduate specializing in Python, SQL, Power BI, and Agentic LLM workflows—bridging technical execution with C-suite strategic decision-making.',
+    'B.Tech Computer Science (AI & ML) graduate building enterprise BI dashboards, AI-driven automation workflows, and executive analytics tools—translating complex operational data into actionable business strategy.',
+  careerObjective:
+    'B.Tech graduate in Computer Science and Engineering (AI & ML) with proven experience building enterprise BI dashboards, AI-driven automation workflows, and executive analytics tools. Skilled in Python, SQL, and Power BI to translate complex operational data into actionable business strategy. Seeking roles in Business & Data Analytics, Product Management, or AI Strategy & Operations to drive measurable revenue growth, workflow efficiency, and data-backed decision-making.',
   highlights: [
-    { value: '8.73 / 10', label: 'B.Tech CSE (AI & ML) CGPA' },
+    { value: '8.73 / 10', label: 'B.Tech CSE (AI & ML) GPA' },
+    { value: '04', label: 'Production AI & BI Projects' },
     { value: '02', label: 'Peer-Reviewed Publications' },
     { value: '1,000+', label: 'Symposium Participants Led' },
-    { value: 'HiLiving & Victopia', label: 'AI & Corporate Affairs Track' },
   ],
 };
 
 export const WORK_ITEMS: WorkItem[] = [
   {
-    id: 'agentic-legal-framework',
+    id: 'hiliving-ai-auditor',
     indexLabel: '01 /',
+    category: 'project',
+    title: 'Multimodal AI Voice Auditing & Pre-Sales Conversion Intelligence Platform',
+    subtitle: 'HiLiving AI Auditor — Automated Call Intelligence & CRM Attribution',
+    year: '2026',
+    venueOrContext: 'HiLiving Projects · AI Products & Pre-Sales Automation',
+    badgeText: 'OPEN SOURCE',
+    githubUrl: 'https://github.com/prathik0104/Hiliving-AI-Auditor',
+    techStack: ['Python', 'Streamlit', 'Gemini API', 'Google Sheets', 'Multimodal OCR'],
+    summary:
+      'Developed an automated call auditing system for HiLiving Projects using Python, Streamlit, and the Gemini API to analyze multi-lingual pre-sales recordings (Tamil, Tanglish, English) and classify commercial lead intent.',
+    architectureNotes: [
+      'Built a multi-lingual Gemini API voice auditing pipeline classifying Tamil, Tanglish, and English pre-sales calls for sentiment and commercial lead intent.',
+      'Integrated CRM telephony logs with daily ground conversion metrics (site visits and bookings) via Google Sheets and multimodal register OCR to track agent-level calls-to-visit ratios.',
+      'Engineered an interactive Streamlit analytics workspace featuring role-based access control, dynamic KPI leaderboards, and automated Excel reporting for sales leadership.',
+    ],
+    keyOutcomes: [
+      'Automated end-to-end pre-sales call sentiment auditing and commercial lead qualification across multi-lingual voice logs.',
+      'Connected CRM telephony activity directly to ground site-visit and booking registers via multimodal OCR.',
+      'Delivered role-based KPI leaderboards and automated Excel exports for sales leadership.',
+    ],
+    diagramType: 'ai-voice-auditor',
+    gridSpan: 'wide',
+  },
+  {
+    id: 'hiliving-marketing-roi',
+    indexLabel: '02 /',
+    category: 'project',
+    title: 'Real Estate Marketing ROI & Multi-Project Funnel Analytics Platform',
+    subtitle: 'Client-Side Unit Economics & Agency Benchmarking App',
+    year: '2026',
+    venueOrContext: 'HiLiving Projects · Business Intelligence & Analytics Apps',
+    badgeText: 'OPEN SOURCE',
+    githubUrl: 'https://github.com/prathik0104/hiliving-marketing-roi',
+    techStack: ['React', 'TypeScript', 'Recharts', 'SheetJS', 'Unit Economics'],
+    summary:
+      'Built an interactive, client-side React and TypeScript analytics web application for HiLiving Projects using Recharts and SheetJS to evaluate multi-agency ad spend against site visits and bookings.',
+    architectureNotes: [
+      'Implemented instant client-side Excel ingestion via SheetJS, eliminating manual spreadsheet preprocessing delays.',
+      'Designed dynamic Recharts conversion funnel visualizations and unit-economics scorecards tracking Cost Per Lead (CPL), Cost Per Site Visit (CPSV), and Cost Per Booking (CPB) across real estate developments.',
+      'Automated multi-agency channel efficiency benchmarking to guide data-backed campaign budget allocation.',
+    ],
+    keyOutcomes: [
+      'Replaced fragmented spreadsheet reporting with instant Excel upload and automated funnel benchmarking.',
+      'Standardized unit-economics scorecards (CPL, CPSV, CPB) across agencies and developments.',
+      'Empowered leadership to reallocate campaign spend based on verified site-visit and booking conversion efficiency.',
+    ],
+    diagramType: 'marketing-roi-funnel',
+    gridSpan: 'standard',
+  },
+  {
+    id: 'enterprise-hr-analytics',
+    indexLabel: '03 /',
+    category: 'project',
+    title: 'Enterprise HR & Compensation People Analytics Dashboard',
+    subtitle: 'Multi-Page Power BI MIS & Centralized Workforce Pipeline',
+    year: '2026',
+    venueOrContext: 'HiLiving Projects · Enterprise Business Intelligence',
+    techStack: ['Power BI', 'MIS Reporting', 'Data Pipelines', 'Compliance Analytics'],
+    summary:
+      'Developed a multi-page interactive Power BI dashboard for HiLiving Projects consolidating organizational headcount, departmental hierarchies, and payroll compensation distributions for executive leadership.',
+    architectureNotes: [
+      'Modeled organizational headcount, departmental reporting hierarchies, and payroll compensation bands in a unified multi-page Power BI semantic layer.',
+      'Automated statutory compliance tracking, employee attrition trend analysis, and Management Information System (MIS) reporting across operational units.',
+      'Digitized manual onboarding and operational record workflows into centralized data pipelines to eliminate duplicate entry.',
+    ],
+    keyOutcomes: [
+      'Consolidated executive visibility across headcount, departmental hierarchies, and compensation distributions.',
+      'Automated statutory compliance checks and attrition trend monitoring across business units.',
+      'Eliminated duplicate manual entry and accelerated recurring MIS reporting turnaround.',
+    ],
+    diagramType: 'hr-people-analytics',
+    gridSpan: 'standard',
+  },
+  {
+    id: 'agentic-legal-framework',
+    indexLabel: '04 /',
     category: 'project',
     title: 'Agentic AI Framework for Legal Assistance & Judicial Navigation',
     subtitle: 'Autonomous RAG Orchestration & Multi-Language Legal Guidance',
@@ -114,11 +200,11 @@ export const WORK_ITEMS: WorkItem[] = [
     venueOrContext: 'Applied AI Engineering Project',
     techStack: ['Python', 'LLMs', 'RAG', 'Multi-Language NLP'],
     summary:
-      'Built a Python-based Agentic AI chatbot leveraging Large Language Models and Retrieval-Augmented Generation (RAG) to deliver real-time legal guidance, judicial process navigation, automated document drafting, and multi-language accessibility.',
+      'Developed a Python-based AI-powered Agentic chatbot leveraging Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) to deliver real-time legal information, guide users through judicial processes, and assist in document drafting with multi-language support and adaptive learning.',
     architectureNotes: [
       'Intent-routing agent decomposes citizen queries into procedural guidance, statute lookup, or structured legal drafting tracks.',
       'Grounded Retrieval-Augmented Generation (RAG) indexes verified judicial procedures and legal templates to minimize hallucination.',
-      'Multi-language NLP layer translates regional queries into legal retrieval space and returns accessible, plain-language guidance.',
+      'Multi-language NLP layer and adaptive learning pipeline translate regional queries into legal retrieval space and return accessible guidance.',
     ],
     keyOutcomes: [
       'Real-time step-by-step judicial process navigation tailored to non-technical citizens.',
@@ -129,32 +215,8 @@ export const WORK_ITEMS: WorkItem[] = [
     gridSpan: 'wide',
   },
   {
-    id: 'movie-revenue-estimation',
-    indexLabel: '02 /',
-    category: 'project',
-    title: 'Ensemble Regression & Deep Learning for Movie Revenue Estimation',
-    subtitle: 'Multi-Model Box-Office Forecasting & Stakeholder Analytics UI',
-    year: '2025',
-    venueOrContext: 'Predictive ML & Analytics Platform',
-    techStack: ['Python', 'Deep Learning', 'Ensemble Regression', 'TMDB API'],
-    summary:
-      'Engineered a box-office forecasting platform integrating TMDB API data with ensemble machine learning and deep learning models across budget, genre, cast, and release-window variables, paired with an interactive stakeholder analytics UI.',
-    architectureNotes: [
-      'Automated TMDB API ingestion and cleaning pipeline structuring production budgets, cast profiles, genre vectors, and release-window seasonality.',
-      'Hybrid predictive core combining tree-based Ensemble Regression models with a multi-layer Deep Learning network.',
-      'Interactive stakeholder analytics interface enabling studio planners to simulate budget and release-window trade-offs.',
-    ],
-    keyOutcomes: [
-      'Higher predictive stability across high-variance theatrical releases compared to single-model baselines.',
-      'Decision-ready interactive UI translating regression outputs into executive revenue projections.',
-      'Research accepted and published in Scopus-indexed AIP Conference Proceedings (ICCETSP, 2025).',
-    ],
-    diagramType: 'movie-revenue-ensemble',
-    gridSpan: 'standard',
-  },
-  {
     id: 'pub-ijert-2026',
-    indexLabel: '03 /',
+    indexLabel: '05 /',
     category: 'publication',
     title: 'Agentic AI For Legal Assistance',
     subtitle: 'International Journal of Engineering Research & Technology (IJERT)',
@@ -180,7 +242,7 @@ export const WORK_ITEMS: WorkItem[] = [
   },
   {
     id: 'pub-scopus-aip-2025',
-    indexLabel: '04 /',
+    indexLabel: '06 /',
     category: 'publication',
     title:
       'Multi-Model Approach: Combining Ensemble Regression and Deep Learning for Movie Revenue Estimation',
@@ -216,24 +278,24 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     location: 'Chennai, India',
     pillars: [
       {
-        title: 'Business Intelligence & Dashboards',
+        title: 'Business Intelligence & Analytics Apps',
         detail:
-          'Built interactive Power BI dashboards for Pre-Sales, Finance, and HR, automating weekly reporting cycles and replacing manual slide decks.',
+          'Built Power BI dashboards for Pre-Sales, Finance, and HR, alongside a React-based Marketing ROI web app to automate campaign funnel benchmarking and unit-economics (CPL, CPSV, CPB) tracking across agencies.',
       },
       {
-        title: 'AI Strategy, Products & UI/UX',
+        title: 'AI Products & Pre-Sales Automation',
         detail:
-          'Led enterprise AI adoption across teams using structured prompt frameworks while optimizing corporate website UI and customer chatbot workflows.',
+          'Built the HiLiving AI Auditor app (Python, Streamlit, Gemini API) to automate pre-sales call sentiment auditing and lead qualification, while optimizing corporate website UI and chatbot workflows.',
       },
       {
         title: 'Process Automation',
         detail:
-          'Built Python automation scripts and Excel pipelines to clean data and accelerate cross-departmental reporting turnaround.',
+          'Streamlined cross-departmental operations by building Python automation scripts and Excel pipelines to clean data and accelerate reporting turnaround.',
       },
       {
         title: 'C-Suite Strategic Research',
         detail:
-          "Executed market research and competitor analytics directly for the Managing Director's office to guide business development and project positioning.",
+          "Performed market research and competitor analytics directly for the Managing Director's office to support business development and project positioning.",
       },
     ],
   },
@@ -244,8 +306,9 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     period: 'Jan 2025 – Feb 2025',
     location: 'Chennai, India',
     bullets: [
-      'Supported strategic initiatives through market research, competitor analysis, and executive business reporting.',
-      'Assisted in preparing investor decks, performance dashboards, and tracking core business KPIs across cross-functional teams.',
+      'Supported strategic initiatives through market research, competitor analysis, and business reporting.',
+      'Assisted in preparing investor decks, performance dashboards, and tracking key business metrics.',
+      'Collaborated with cross-functional teams to streamline operations and ensure timely project execution.',
     ],
   },
 ];
@@ -256,7 +319,7 @@ export const EDUCATION_ITEMS: EducationItem[] = [
     institution: 'SRM Institute of Science and Technology',
     period: '2022 – 2026',
     credential: 'B.Tech in Computer Science and Engineering (Spec. in AI & ML)',
-    score: 'CGPA: 8.73 / 10',
+    score: 'GPA: 8.73 / 10',
   },
   {
     id: 'velammal-12',
@@ -278,12 +341,12 @@ export const SKILL_MODULES: SkillModule[] = [
   {
     id: 'languages-data',
     indexLabel: '01 /',
-    category: 'Languages & Data',
+    category: 'Languages & Libraries',
     description: 'Data cleaning, analytical scripting, and relational querying for production reporting pipelines.',
     skills: [
       {
         name: 'Python',
-        application: 'Agentic LLM orchestration, automation scripts at HiLiving Projects, and ML modeling pipelines.',
+        application: 'HiLiving AI Auditor, agentic LLM orchestration, automation scripts, and ML modeling pipelines.',
       },
       {
         name: 'SQL',
@@ -303,7 +366,7 @@ export const SKILL_MODULES: SkillModule[] = [
     id: 'ai-ml',
     indexLabel: '02 /',
     category: 'AI & Machine Learning',
-    description: 'End-to-end intelligent systems from ensemble forecasting to grounded LLM agents.',
+    description: 'End-to-end intelligent systems from multimodal voice auditing to grounded LLM agents.',
     skills: [
       {
         name: 'Machine Learning',
@@ -315,11 +378,11 @@ export const SKILL_MODULES: SkillModule[] = [
       },
       {
         name: 'NLP',
-        application: 'Multi-language query parsing and accessible legal guidance synthesis.',
+        application: 'Multi-language query parsing across Tamil, Tanglish, and English voice/text inputs.',
       },
       {
         name: 'LLMs',
-        application: 'Enterprise prompt frameworks, customer chatbot optimization, and legal drafting assistants.',
+        application: 'Gemini API voice auditing, enterprise prompt frameworks, and legal drafting assistants.',
       },
       {
         name: 'Retrieval-Augmented Generation (RAG)',
@@ -331,19 +394,19 @@ export const SKILL_MODULES: SkillModule[] = [
     id: 'bi-viz',
     indexLabel: '03 /',
     category: 'BI & Visualization',
-    description: 'Executive intelligence systems engineered to automate recurring operational reporting.',
+    description: 'Executive intelligence systems engineered to automate recurring operational and marketing reporting.',
     skills: [
       {
         name: 'Power BI',
-        application: 'Interactive Pre-Sales, Finance, and HR dashboards automating weekly executive reporting.',
+        application: 'Multi-page Pre-Sales, Finance, and Enterprise HR people analytics dashboards.',
       },
       {
         name: 'MS Excel (Advanced)',
-        application: 'Automated financial/operational data pipelines and structured KPI models.',
+        application: 'Automated financial/operational data pipelines, SheetJS ingestion, and structured KPI models.',
       },
       {
         name: 'Dynamic Dashboards',
-        application: 'Decision-ready visual interfaces replacing static slide decks for C-suite and founders.',
+        application: 'React + Recharts Marketing ROI funnels and Streamlit pre-sales leaderboards.',
       },
     ],
   },
@@ -355,7 +418,7 @@ export const SKILL_MODULES: SkillModule[] = [
     skills: [
       {
         name: 'Analytical Thinking',
-        application: 'Market research, competitor benchmarking, and KPI decomposition for leadership offices.',
+        application: 'Unit-economics modeling (CPL, CPSV, CPB), market research, and competitor benchmarking.',
       },
       {
         name: 'Critical Reasoning',
@@ -366,7 +429,7 @@ export const SKILL_MODULES: SkillModule[] = [
         application: 'Aligning Pre-Sales, Finance, HR, and technical teams around unified BI & AI workflows.',
       },
       {
-        name: 'Executive Leadership',
+        name: 'Leadership',
         application: 'Led 1,000+ participant national symposium, 200+ member tech club, and CSI SRMIST chapter.',
       },
     ],
@@ -379,35 +442,34 @@ export const LEADERSHIP_ROLES: LeadershipRole[] = [
     role: 'Secretary',
     period: '2025–2026',
     organization: 'White Hat Hackers Club, SRMIST',
-    impact: 'Led operations & technical workshops for 200+ members.',
+    impact: 'Leading club operations and technical workshops for 200+ members.',
   },
   {
     id: 'technozarre-coordinator',
     role: 'Overall Coordinator',
     period: '2025',
     organization: "Technozarre '25, WHHC",
-    impact: 'Spearheaded flagship National Level Symposium for 1,000+ participants.',
+    impact: 'Spearheaded a flagship National Level Symposium event attended by 1,000+ participants.',
   },
   {
     id: 'csi-president',
     role: 'President',
     period: '2024–2025',
     organization: 'Computer Society of India, Chennai Chapter, SRMIST',
-    impact: 'Directed 10+ technical events & grew chapter membership.',
+    impact: 'Directed 10+ technical events and grew chapter membership.',
   },
   {
     id: 'srmvmun-usg',
     role: 'Under Secretary General of Sponsorship',
     period: '2024–2025',
     organization: "SRMVMUN '24",
-    impact: 'Secured sponsorships & managed stakeholder relations for 500+ delegates.',
+    impact: 'Secured sponsorships and managed stakeholder relationships for a 500+ delegate MUN.',
   },
   {
     id: 'whhc-outreach',
     role: 'Joint Head of Outreach',
     period: '2024–2025',
     organization: 'White Hat Hackers Club, SRMIST',
-    impact: 'Expanded institutional partnerships and community outreach across campus chapters.',
   },
 ];
 
@@ -418,12 +480,24 @@ export const VOLUNTEERING_ROLES: VolunteeringRole[] = [
     role: 'Committee Member',
     period: '2024–Present',
     details:
-      'Active contributor across business networking, professional forums, and community fellowship initiatives in Chennai.',
+      'Active committee contributor across entrepreneurship, mentorship, sports, and community networking programs in Chennai.',
     committees: [
-      'Sports Committee',
-      'Fellowship Committee',
-      'JITO Business Network (JBN)',
-      'JITO Professional Forum (JPF)',
+      {
+        name: 'Sports Committee',
+        detail: 'Organized and coordinated events to promote fitness, teamwork, and community engagement.',
+      },
+      {
+        name: 'Fellowship Committee',
+        detail: 'Facilitated networking initiatives and strengthened member relationships through interactive programs.',
+      },
+      {
+        name: 'JITO Business Network (JBN)',
+        detail: 'Supported fostering entrepreneurial collaboration and knowledge-sharing among young professionals.',
+      },
+      {
+        name: 'JITO Professional Forum (JPF)',
+        detail: 'Engaged to promote career development, mentorship, and professional excellence within the community.',
+      },
     ],
   },
   {
@@ -432,7 +506,7 @@ export const VOLUNTEERING_ROLES: VolunteeringRole[] = [
     role: 'Volunteer',
     period: 'Community Impact',
     details:
-      'Taught Excel, PowerPoint, and soft skills to underprivileged students; assisted with food distribution and financial accounts management.',
+      'Taught Excel, PowerPoint, and soft skills to underprivileged students; assisted in food distribution and financial accounts management.',
   },
 ];
 

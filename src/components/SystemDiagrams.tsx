@@ -13,6 +13,330 @@ interface SystemDiagramProps {
 export function SystemDiagram({ type, expanded = false }: SystemDiagramProps) {
   const heightClass = expanded ? 'h-56 sm:h-64' : 'h-44 sm:h-48';
 
+  if (type === 'ai-voice-auditor') {
+    return (
+      <div
+        className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-white/[0.07] bg-[#0B0B0E]/80`}
+      >
+        <svg
+          viewBox="0 0 520 190"
+          className="h-full w-full"
+          role="img"
+          aria-label="Architecture diagram of Multimodal AI Voice Auditing and Pre-Sales Conversion Intelligence Platform"
+        >
+          <defs>
+            <pattern id="grid-auditor" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path
+                d="M 20 0 L 0 0 0 20"
+                fill="none"
+                stroke="rgba(255,255,255,0.035)"
+                strokeWidth="0.75"
+              />
+            </pattern>
+            <linearGradient id="stroke-auditor" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.34)" />
+              <stop offset="50%" stopColor="rgba(255,255,255,0.78)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0.38)" />
+            </linearGradient>
+          </defs>
+
+          <rect width="520" height="190" fill="url(#grid-auditor)" />
+
+          {/* Connecting vectors */}
+          <path d="M 132 56 C 160 56, 166 86, 194 86" fill="none" stroke="url(#stroke-auditor)" strokeWidth="1.25" />
+          <path d="M 132 134 C 160 134, 166 104, 194 104" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" strokeDasharray="3 3" />
+          <path d="M 314 95 L 368 95" fill="none" stroke="url(#stroke-auditor)" strokeWidth="1.3" />
+          <path d="M 314 78 C 340 78, 342 46, 368 46" fill="none" stroke="rgba(255,255,255,0.34)" strokeWidth="1.15" />
+          <path d="M 314 112 C 340 112, 342 144, 368 144" fill="none" stroke="rgba(255,255,255,0.34)" strokeWidth="1.15" />
+
+          {/* Voice Input */}
+          <g transform="translate(18, 28)">
+            <rect width="114" height="56" rx="10" fill="rgba(24,24,27,0.9)" stroke="rgba(255,255,255,0.18)" />
+            <text x="12" y="21" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              AUDIO INTAKE
+            </text>
+            <text x="12" y="38" fill="#FAFAFA" fontSize="10" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              Multi-Lingual
+            </text>
+            <text x="12" y="50" fill="#8E8E98" fontSize="7.8" fontFamily="JetBrains Mono">
+              Tamil · Tanglish · EN
+            </text>
+          </g>
+
+          {/* CRM + OCR Input */}
+          <g transform="translate(18, 106)">
+            <rect width="114" height="56" rx="10" fill="rgba(24,24,27,0.9)" stroke="rgba(255,255,255,0.18)" />
+            <text x="12" y="21" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              GROUND SYNC
+            </text>
+            <text x="12" y="38" fill="#FAFAFA" fontSize="10" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              CRM + Register
+            </text>
+            <text x="12" y="50" fill="#8E8E98" fontSize="7.8" fontFamily="JetBrains Mono">
+              Sheets · OCR Visits
+            </text>
+          </g>
+
+          {/* Gemini Core */}
+          <g transform="translate(194, 48)">
+            <rect
+              width="120"
+              height="94"
+              rx="12"
+              fill="rgba(39,39,42,0.58)"
+              stroke="rgba(255,255,255,0.38)"
+              strokeWidth="1.2"
+            />
+            <rect
+              x="8"
+              y="8"
+              width="104"
+              height="78"
+              rx="8"
+              fill="rgba(18,18,21,0.74)"
+              stroke="rgba(255,255,255,0.1)"
+            />
+            <circle cx="98" cy="20" r="3" fill="#FAFAFA" fillOpacity="0.85" />
+            <text x="16" y="25" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              AI AUDITOR
+            </text>
+            <text x="16" y="45" fill="#FAFAFA" fontSize="11.5" fontFamily="Plus Jakarta Sans" fontWeight="700">
+              Gemini API
+            </text>
+            <text x="16" y="61" fill="#D4D4D8" fontSize="8.2" fontFamily="JetBrains Mono">
+              Sentiment &amp; Intent
+            </text>
+            <text x="16" y="74" fill="#8E8E98" fontSize="8" fontFamily="JetBrains Mono">
+              Python · Streamlit
+            </text>
+          </g>
+
+          {/* Outputs */}
+          <g transform="translate(368, 26)">
+            <rect width="134" height="40" rx="8" fill="rgba(24,24,27,0.9)" stroke="rgba(255,255,255,0.16)" />
+            <text x="12" y="18" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              Lead Qualification
+            </text>
+            <text x="12" y="31" fill="#8E8E98" fontSize="8" fontFamily="JetBrains Mono">
+              Intent Classification
+            </text>
+          </g>
+
+          <g transform="translate(368, 75)">
+            <rect width="134" height="40" rx="8" fill="rgba(39,39,42,0.72)" stroke="rgba(255,255,255,0.3)" />
+            <text x="12" y="18" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              RBAC Leaderboards
+            </text>
+            <text x="12" y="31" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              Call-to-Visit Ratios
+            </text>
+          </g>
+
+          <g transform="translate(368, 124)">
+            <rect width="134" height="40" rx="8" fill="rgba(24,24,27,0.9)" stroke="rgba(255,255,255,0.16)" />
+            <text x="12" y="18" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              Executive Reports
+            </text>
+            <text x="12" y="31" fill="#8E8E98" fontSize="8" fontFamily="JetBrains Mono">
+              Automated Excel Out
+            </text>
+          </g>
+
+          <circle cx="163" cy="86" r="2.5" fill="#FAFAFA" />
+          <circle cx="341" cy="95" r="2.5" fill="#FAFAFA" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === 'marketing-roi-funnel') {
+    return (
+      <div
+        className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-white/[0.07] bg-[#0B0B0E]/80`}
+      >
+        <svg
+          viewBox="0 0 420 190"
+          className="h-full w-full"
+          role="img"
+          aria-label="Architecture diagram of Real Estate Marketing ROI and Multi-Project Funnel Analytics Platform"
+        >
+          <defs>
+            <pattern id="grid-roi" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path
+                d="M 20 0 L 0 0 0 20"
+                fill="none"
+                stroke="rgba(255,255,255,0.035)"
+                strokeWidth="0.75"
+              />
+            </pattern>
+          </defs>
+
+          <rect width="420" height="190" fill="url(#grid-roi)" />
+
+          {/* SheetJS Ingestion */}
+          <g transform="translate(18, 46)">
+            <rect width="94" height="98" rx="10" fill="rgba(24,24,27,0.92)" stroke="rgba(255,255,255,0.18)" />
+            <text x="12" y="23" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              SHEETJS
+            </text>
+            <text x="12" y="42" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              Excel Parse
+            </text>
+            <line x1="12" y1="52" x2="82" y2="52" stroke="rgba(255,255,255,0.1)" />
+            <text x="12" y="68" fill="#D4D4D8" fontSize="8.5" fontFamily="JetBrains Mono">
+              Ad Spend
+            </text>
+            <text x="12" y="83" fill="#D4D4D8" fontSize="8.5" fontFamily="JetBrains Mono">
+              Multi-Agency
+            </text>
+          </g>
+
+          <path d="M 112 95 L 140 95" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.25" />
+
+          {/* Conversion Funnel Bars */}
+          <g transform="translate(140, 32)">
+            <rect width="142" height="126" rx="10" fill="rgba(39,39,42,0.48)" stroke="rgba(255,255,255,0.24)" />
+            <text x="14" y="23" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              CONVERSION FUNNEL
+            </text>
+
+            <rect x="14" y="34" width="114" height="20" rx="5" fill="rgba(250,250,250,0.88)" />
+            <text x="22" y="47" fill="#09090B" fontSize="8.5" fontFamily="JetBrains Mono" fontWeight="600">
+              LEADS · CPL
+            </text>
+
+            <rect x="26" y="62" width="90" height="20" rx="5" fill="rgba(212,212,216,0.45)" stroke="rgba(255,255,255,0.24)" />
+            <text x="34" y="75" fill="#FAFAFA" fontSize="8.5" fontFamily="JetBrains Mono">
+              VISITS · CPSV
+            </text>
+
+            <rect x="40" y="90" width="62" height="20" rx="5" fill="rgba(24,24,27,0.9)" stroke="rgba(255,255,255,0.34)" />
+            <text x="48" y="103" fill="#FAFAFA" fontSize="8.5" fontFamily="JetBrains Mono">
+              BOOK · CPB
+            </text>
+          </g>
+
+          <path d="M 282 95 L 308 95" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.25" />
+
+          {/* Scorecards */}
+          <g transform="translate(308, 42)">
+            <rect width="94" height="106" rx="10" fill="rgba(24,24,27,0.92)" stroke="rgba(255,255,255,0.3)" />
+            <text x="12" y="23" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              RECHARTS UI
+            </text>
+            <text x="12" y="44" fill="#FAFAFA" fontSize="10" fontFamily="Plus Jakarta Sans" fontWeight="700">
+              ROI Matrix
+            </text>
+            <polyline
+              points="14,78 30,68 46,71 62,56 80,48"
+              fill="none"
+              stroke="#FAFAFA"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="80" cy="48" r="2.5" fill="#FAFAFA" />
+            <text x="12" y="96" fill="#A1A1AA" fontSize="7.8" fontFamily="JetBrains Mono">
+              Channel Benchmark
+            </text>
+          </g>
+        </svg>
+      </div>
+    );
+  }
+
+  if (type === 'hr-people-analytics') {
+    return (
+      <div
+        className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-white/[0.07] bg-[#0B0B0E]/80`}
+      >
+        <svg
+          viewBox="0 0 420 190"
+          className="h-full w-full"
+          role="img"
+          aria-label="Architecture diagram of Enterprise HR and Compensation People Analytics Power BI Dashboard"
+        >
+          <defs>
+            <pattern id="grid-hr" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path
+                d="M 20 0 L 0 0 0 20"
+                fill="none"
+                stroke="rgba(255,255,255,0.035)"
+                strokeWidth="0.75"
+              />
+            </pattern>
+          </defs>
+
+          <rect width="420" height="190" fill="url(#grid-hr)" />
+
+          {/* Left: Centralized Onboarding Pipeline */}
+          <g transform="translate(20, 40)">
+            <rect width="108" height="110" rx="10" fill="rgba(24,24,27,0.92)" stroke="rgba(255,255,255,0.18)" />
+            <text x="12" y="23" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              DATA PIPELINE
+            </text>
+            <text x="12" y="45" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              • Headcount
+            </text>
+            <text x="12" y="64" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              • Payroll Bands
+            </text>
+            <text x="12" y="83" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              • Onboarding
+            </text>
+            <text x="12" y="100" fill="#8E8E98" fontSize="7.8" fontFamily="JetBrains Mono">
+              Centralized MIS
+            </text>
+          </g>
+
+          <path d="M 128 95 L 158 95" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.25" />
+
+          {/* Right: Multi-Page Power BI Model */}
+          <g transform="translate(158, 26)">
+            <rect width="242" height="138" rx="12" fill="rgba(39,39,42,0.5)" stroke="rgba(255,255,255,0.28)" />
+            <text x="16" y="24" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              POWER BI WORKSPACE · MULTI-PAGE
+            </text>
+            <line x1="16" y1="33" x2="226" y2="33" stroke="rgba(255,255,255,0.1)" />
+
+            {/* Bar distribution preview */}
+            <g transform="translate(16, 46)">
+              <rect width="98" height="76" rx="8" fill="rgba(18,18,21,0.8)" stroke="rgba(255,255,255,0.12)" />
+              <text x="10" y="18" fill="#D4D4D8" fontSize="8" fontFamily="JetBrains Mono">
+                COMPENSATION
+              </text>
+              <rect x="12" y="46" width="12" height="20" rx="2" fill="rgba(161,161,170,0.45)" />
+              <rect x="30" y="34" width="12" height="32" rx="2" fill="rgba(228,228,231,0.65)" />
+              <rect x="48" y="28" width="12" height="38" rx="2" fill="#FAFAFA" />
+              <rect x="66" y="40" width="12" height="26" rx="2" fill="rgba(212,212,216,0.55)" />
+            </g>
+
+            {/* Compliance + Attrition */}
+            <g transform="translate(124, 46)">
+              <rect width="102" height="35" rx="7" fill="rgba(18,18,21,0.8)" stroke="rgba(255,255,255,0.16)" />
+              <text x="10" y="16" fill="#FAFAFA" fontSize="8.8" fontFamily="Plus Jakarta Sans" fontWeight="600">
+                Compliance
+              </text>
+              <text x="10" y="28" fill="#A1A1AA" fontSize="7.5" fontFamily="JetBrains Mono">
+                Statutory Checks
+              </text>
+            </g>
+
+            <g transform="translate(124, 87)">
+              <rect width="102" height="35" rx="7" fill="rgba(18,18,21,0.8)" stroke="rgba(255,255,255,0.16)" />
+              <text x="10" y="16" fill="#FAFAFA" fontSize="8.8" fontFamily="Plus Jakarta Sans" fontWeight="600">
+                Attrition Trend
+              </text>
+              <text x="10" y="28" fill="#A1A1AA" fontSize="7.5" fontFamily="JetBrains Mono">
+                Unit Hierarchies
+              </text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    );
+  }
+
   if (type === 'legal-agentic-rag') {
     return (
       <div
@@ -120,7 +444,7 @@ export function SystemDiagram({ type, expanded = false }: SystemDiagramProps) {
               Statute Index
             </text>
             <text x="16" y="74" fill="#8E8E98" fontSize="8" fontFamily="JetBrains Mono">
-              Grounded Loop
+              Adaptive Loop
             </text>
           </g>
 
@@ -176,148 +500,6 @@ export function SystemDiagram({ type, expanded = false }: SystemDiagramProps) {
           {/* Flow dots */}
           <circle cx="152" cy="95" r="2.6" fill="#FAFAFA" />
           <circle cx="332" cy="95" r="2.6" fill="#FAFAFA" />
-        </svg>
-      </div>
-    );
-  }
-
-  if (type === 'movie-revenue-ensemble') {
-    return (
-      <div
-        className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-white/[0.07] bg-[#0B0B0E]/80`}
-      >
-        <svg
-          viewBox="0 0 420 190"
-          className="h-full w-full"
-          role="img"
-          aria-label="Architecture diagram of Ensemble Regression and Deep Learning pipeline for Movie Revenue Estimation using TMDB API features"
-        >
-          <defs>
-            <pattern id="grid-movie" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path
-                d="M 20 0 L 0 0 0 20"
-                fill="none"
-                stroke="rgba(255,255,255,0.035)"
-                strokeWidth="0.75"
-              />
-            </pattern>
-          </defs>
-
-          <rect width="420" height="190" fill="url(#grid-movie)" />
-
-          {/* TMDB Feature Input */}
-          <g transform="translate(18, 42)">
-            <rect
-              width="98"
-              height="106"
-              rx="10"
-              fill="rgba(24,24,27,0.9)"
-              stroke="rgba(255,255,255,0.18)"
-            />
-            <text x="12" y="22" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
-              TMDB API
-            </text>
-            <text x="12" y="42" fill="#FAFAFA" fontSize="9.5" fontFamily="JetBrains Mono">
-              • Budget
-            </text>
-            <text x="12" y="59" fill="#FAFAFA" fontSize="9.5" fontFamily="JetBrains Mono">
-              • Genre
-            </text>
-            <text x="12" y="76" fill="#FAFAFA" fontSize="9.5" fontFamily="JetBrains Mono">
-              • Cast Graph
-            </text>
-            <text x="12" y="93" fill="#FAFAFA" fontSize="9.5" fontFamily="JetBrains Mono">
-              • Release Win
-            </text>
-          </g>
-
-          {/* Split paths */}
-          <path
-            d="M 116 74 C 142 74, 142 56, 168 56"
-            fill="none"
-            stroke="rgba(255,255,255,0.45)"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M 116 116 C 142 116, 142 134, 168 134"
-            fill="none"
-            stroke="rgba(255,255,255,0.45)"
-            strokeWidth="1.2"
-          />
-
-          {/* Ensemble Branch */}
-          <g transform="translate(168, 32)">
-            <rect
-              width="112"
-              height="48"
-              rx="9"
-              fill="rgba(39,39,42,0.58)"
-              stroke="rgba(255,255,255,0.28)"
-            />
-            <text x="12" y="21" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
-              Ensemble Reg
-            </text>
-            <text x="12" y="36" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
-              Boosted Trees
-            </text>
-          </g>
-
-          {/* Deep Learning Branch */}
-          <g transform="translate(168, 110)">
-            <rect
-              width="112"
-              height="48"
-              rx="9"
-              fill="rgba(39,39,42,0.58)"
-              stroke="rgba(255,255,255,0.28)"
-            />
-            <text x="12" y="21" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
-              Deep Learning
-            </text>
-            <text x="12" y="36" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
-              Dense MLP Layers
-            </text>
-          </g>
-
-          {/* Merge to Forecast */}
-          <path
-            d="M 280 56 C 304 56, 304 95, 322 95"
-            fill="none"
-            stroke="rgba(255,255,255,0.55)"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M 280 134 C 304 134, 304 95, 322 95"
-            fill="none"
-            stroke="rgba(255,255,255,0.55)"
-            strokeWidth="1.2"
-          />
-
-          {/* Output Node */}
-          <g transform="translate(322, 56)">
-            <rect
-              width="82"
-              height="78"
-              rx="10"
-              fill="rgba(24,24,27,0.92)"
-              stroke="rgba(255,255,255,0.34)"
-            />
-            <text x="10" y="23" fill="#A1A1AA" fontSize="7.5" fontFamily="JetBrains Mono">
-              FORECAST
-            </text>
-            <polyline
-              points="12,56 26,48 40,51 54,36 70,30"
-              fill="none"
-              stroke="#FAFAFA"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <circle cx="70" cy="30" r="2.5" fill="#FAFAFA" />
-            <text x="10" y="70" fill="#FAFAFA" fontSize="8" fontFamily="JetBrains Mono">
-              Box Office
-            </text>
-          </g>
         </svg>
       </div>
     );
@@ -499,18 +681,18 @@ export function HeroArchitectureSchematic() {
   const layerCopy = {
     ai: {
       index: 'LAYER 01',
-      title: 'Agentic LLM & ML Systems',
-      detail: 'Python, RAG retrieval pipelines, Deep Learning & Ensemble Regression models.',
+      title: 'Agentic LLM & Multimodal AI',
+      detail: 'Gemini API voice auditing, RAG legal retrieval, Deep Learning & Ensemble Regression.',
     },
     bi: {
       index: 'LAYER 02',
-      title: 'Business Intelligence & Automation',
-      detail: 'Power BI dashboards, SQL data models, and automated Python/Excel pipelines.',
+      title: 'Business Intelligence & Analytics Apps',
+      detail: 'React + Recharts Marketing ROI funnels, Power BI HR/Finance dashboards & SQL.',
     },
     strategy: {
       index: 'LAYER 03',
       title: 'C-Suite & Corporate Affairs',
-      detail: 'Market intelligence, competitor analytics, and enterprise AI adoption frameworks.',
+      detail: 'MD Office market research, agency unit economics (CPL, CPSV, CPB) & AI adoption.',
     },
   };
 
@@ -534,7 +716,7 @@ export function HeroArchitectureSchematic() {
           viewBox="0 0 380 220"
           className="h-52 w-full"
           role="img"
-          aria-label="Three-layer architectural diagram connecting Agentic AI, Business Intelligence, and C-Suite Strategy"
+          aria-label="Three-layer architectural diagram connecting Multimodal & Agentic AI, Business Intelligence Apps, and C-Suite Strategy"
         >
           <defs>
             <linearGradient id="hero-rail" x1="0" y1="0" x2="0" y2="1">
@@ -569,10 +751,10 @@ export function HeroArchitectureSchematic() {
               stroke={activeLayer === 'ai' ? 'rgba(255,255,255,0.42)' : 'rgba(255,255,255,0.12)'}
             />
             <text x="82" y="38" fill="#FAFAFA" fontSize="11" fontFamily="Plus Jakarta Sans" fontWeight="600">
-              01 / Agentic AI &amp; Predictive ML
+              01 / Multimodal &amp; Agentic AI
             </text>
             <text x="82" y="54" fill="#A1A1AA" fontSize="8.8" fontFamily="JetBrains Mono">
-              Python · LLMs · RAG · Ensemble + DL
+              Python · Gemini API · LLMs · RAG
             </text>
           </g>
 
@@ -599,10 +781,10 @@ export function HeroArchitectureSchematic() {
               stroke={activeLayer === 'bi' ? 'rgba(255,255,255,0.42)' : 'rgba(255,255,255,0.12)'}
             />
             <text x="82" y="106" fill="#FAFAFA" fontSize="11" fontFamily="Plus Jakarta Sans" fontWeight="600">
-              02 / Business Intelligence Pipelines
+              02 / BI &amp; Marketing Analytics Apps
             </text>
             <text x="82" y="122" fill="#A1A1AA" fontSize="8.8" fontFamily="JetBrains Mono">
-              Power BI · SQL · Pandas · Automated KPIs
+              Power BI · React · Recharts · SQL
             </text>
           </g>
 
@@ -634,7 +816,7 @@ export function HeroArchitectureSchematic() {
               03 / C-Suite Strategy &amp; Product Ops
             </text>
             <text x="82" y="190" fill="#A1A1AA" fontSize="8.8" fontFamily="JetBrains Mono">
-              MD Office Research · Enterprise AI Adoption
+              MD Office Research · Unit Economics
             </text>
           </g>
         </svg>
