@@ -6,7 +6,7 @@ export function LeadershipImpact() {
     <section
       id="leadership"
       aria-labelledby="leadership-heading"
-      className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28"
+      className="portfolio-container relative z-10 scroll-mt-24 py-20 sm:py-28"
     >
       <div className="mb-12 border-b border-white/[0.08] pb-8">
         <p className="font-mono text-xs tracking-[0.16em] text-[#A1A1AA]">
@@ -26,7 +26,7 @@ export function LeadershipImpact() {
       {/* Compact Bento Architecture */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Leadership Experience Bento Panel */}
-        <GlassCard className="p-6 sm:p-8 lg:col-span-7">
+        <GlassCard className="p-6 sm:p-8 lg:col-span-7 2xl:col-span-6">
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
             <h3 className="font-mono text-xs tracking-[0.14em] text-[#FAFAFA]">
               LEADERSHIP EXPERIENCE
@@ -64,7 +64,7 @@ export function LeadershipImpact() {
         </GlassCard>
 
         {/* Volunteering & Social Impact Column */}
-        <div className="flex flex-col gap-6 lg:col-span-5">
+        <div className="flex flex-col gap-6 lg:col-span-5 2xl:col-span-6">
           {VOLUNTEERING_ROLES.map((item, idx) => (
             <GlassCard key={item.id} className="flex-1 p-6 sm:p-7">
               <div className="flex items-baseline justify-between gap-3 border-b border-white/[0.08] pb-4">

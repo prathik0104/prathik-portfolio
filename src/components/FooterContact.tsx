@@ -11,9 +11,9 @@ export function FooterContact({ copiedId, onCopy }: FooterContactProps) {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-5 pt-20 pb-16 sm:px-8 sm:pt-28 sm:pb-20"
+      className="portfolio-container relative z-10 scroll-mt-24 pt-20 pb-16 sm:pt-28 sm:pb-20"
     >
-      <div className="liquid-glass glass-spotlight rounded-3xl p-8 sm:p-12 lg:p-14">
+      <div className="liquid-glass glass-spotlight rounded-3xl p-6 sm:p-10 lg:p-12 2xl:p-14">
         <div className="max-w-3xl">
           <p className="font-mono text-xs tracking-[0.16em] text-[#A1A1AA]">
             05 / DIRECT CONTACT
@@ -30,7 +30,7 @@ export function FooterContact({ copiedId, onCopy }: FooterContactProps) {
         </div>
 
         {/* Interactive Liquid Glass Contact Pills */}
-        <div className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-3.5 sm:grid-cols-2 2xl:grid-cols-[1.1fr_0.9fr_1.45fr_0.85fr]">
           {CONTACT_CHANNELS.map((channel) => {
             const isCopied = copiedId === channel.id;
             return (

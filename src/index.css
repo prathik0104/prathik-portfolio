@@ -17,6 +17,12 @@
     scroll-behavior: smooth;
   }
 
+  @media (min-width: 1600px) {
+    html {
+      font-size: clamp(16px, 0.52vw + 7.68px, 24px);
+    }
+  }
+
   body {
     background: radial-gradient(circle at 50% 0%, #141418 0%, #09090b 65%, #09090b 100%);
     min-height: 100vh;
@@ -137,14 +143,22 @@
   --spot-opacity: 1;
 }
 
+/* Fluid layout container spanning mobile, tablet, laptop, big PC, and TV screens without empty side voids */
+.portfolio-container {
+  width: 100%;
+  max-width: 110rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.5vw, 3.25rem);
+}
+
 /* Architectural hairline background grid */
 .arch-grid-overlay {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
   background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, black 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, black 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 80% at 50% 25%, black 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 96% 80% at 50% 25%, black 55%, transparent 100%);
 }
 
 /* Editorial tight headline balance */

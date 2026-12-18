@@ -21,9 +21,9 @@ export function Navbar({ activeSection, onNavigate, onOpenDossier }: NavbarProps
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
-      <div className="mx-auto max-w-5xl">
-        <div className="liquid-glass-pill flex h-14 items-center justify-between gap-8 rounded-full px-5 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-40 pt-3 sm:pt-4">
+      <div className="portfolio-container">
+        <div className="liquid-glass-pill flex h-14 items-center justify-between gap-4 rounded-full px-5 sm:gap-8 sm:px-6">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="#top"

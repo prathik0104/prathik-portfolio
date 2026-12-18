@@ -13,7 +13,7 @@ export function Hero({ onExploreWork, onOpenDossier }: HeroProps) {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative z-10 mx-auto max-w-6xl px-5 pt-28 pb-16 sm:px-8 sm:pt-36 sm:pb-24"
+      className="portfolio-container relative z-10 pt-24 pb-16 sm:pt-32 sm:pb-24"
     >
       {/* Top Status Pill (Liquid Glass, explicitly requested) */}
       <div className="mb-8 flex flex-wrap items-center gap-3">
@@ -38,7 +38,7 @@ export function Hero({ onExploreWork, onOpenDossier }: HeroProps) {
             </p>
             <h1
               id="hero-heading"
-              className="hero-headline mt-4 text-[clamp(2.35rem,4.6vw,4.15rem)] font-extrabold leading-[1.04] text-[#FAFAFA]"
+              className="hero-headline mt-4 text-[clamp(2.15rem,4.3vw,4.35rem)] font-extrabold leading-[1.04] text-[#FAFAFA]"
             >
               {HERO_DATA.headline}
             </h1>

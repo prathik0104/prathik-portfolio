@@ -6,7 +6,7 @@ export function TechnicalArsenal() {
     <section
       id="arsenal"
       aria-labelledby="arsenal-heading"
-      className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28"
+      className="portfolio-container relative z-10 scroll-mt-24 py-20 sm:py-28"
     >
       <div className="mb-12 border-b border-white/[0.08] pb-8">
         <div className="max-w-2xl">
@@ -26,7 +26,7 @@ export function TechnicalArsenal() {
       </div>
 
       {/* 4 Tactile Liquid Glass Modules */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-4">
         {SKILL_MODULES.map((module) => (
           <GlassCard key={module.id} className="p-6 sm:p-7">
             <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-4">
@@ -50,7 +50,7 @@ export function TechnicalArsenal() {
               {module.skills.map((skill) => (
                 <li
                   key={skill.name}
-                  className="rounded-lg border border-white/[0.1] bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E4E4E7] transition-colors duration-150 hover:border-white/25 hover:bg-white/[0.07] hover:text-[#FAFAFA]"
+                  className="max-w-full rounded-lg border border-white/[0.1] bg-white/[0.03] px-3.5 py-2 font-mono text-xs break-words text-[#E4E4E7] transition-colors duration-150 hover:border-white/25 hover:bg-white/[0.07] hover:text-[#FAFAFA]"
                 >
                   {skill.name}
                 </li>

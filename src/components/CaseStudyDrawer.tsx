@@ -36,7 +36,7 @@ export function CaseStudyDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
@@ -44,10 +44,10 @@ export function CaseStudyDrawer({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="liquid-glass-elevated flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl"
+        className="liquid-glass-elevated flex max-h-[88vh] w-full max-w-3xl 2xl:max-w-4xl flex-col overflow-hidden rounded-3xl"
       >
         {/* Top Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.1] px-6 py-5 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.1] px-5 py-4 sm:px-8 sm:py-5">
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#A1A1AA]">
             <span className="text-[#FAFAFA]">{item.indexLabel}</span>
             <span>{item.category === 'project' ? 'Project Case Study' : 'Peer-Reviewed Publication'}</span>
@@ -82,7 +82,7 @@ export function CaseStudyDrawer({
         </div>
 
         {/* Scrollable Drawer Content */}
-        <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8 sm:py-8">
+        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-8">
           {item.badgeText && (
             <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#FAFAFA]">
               {item.badgeText}

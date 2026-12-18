@@ -6,7 +6,7 @@ export function ExperienceEducation() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28"
+      className="portfolio-container relative z-10 scroll-mt-24 py-20 sm:py-28"
     >
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
         {/* Left Sticky Editorial Column */}

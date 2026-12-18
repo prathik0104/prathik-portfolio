@@ -28,7 +28,7 @@ export function BentoWorkSection({
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28"
+      className="portfolio-container relative z-10 scroll-mt-24 py-20 sm:py-28"
     >
       {/* Anchor target for Publications nav link */}
       <div id="publications" className="sr-only" aria-hidden="true" />
@@ -92,16 +92,24 @@ export function BentoWorkSection({
             visibleItems.length % 2 === 1 &&
             idx === visibleItems.length - 1;
 
+          // On 2xl+ big screens: All (7) = 6+6, 4+4+4, 6+6; Projects (5) = 6+6, 4+4+4; Publications (2) = 6+6.
+          const wideScreenSpan =
+            activeFilter === 'publication'
+              ? '2xl:col-span-6'
+              : idx === 0 || idx === 1 || idx >= 5
+                ? '2xl:col-span-6'
+                : '2xl:col-span-4';
+
           const spanClass =
             activeFilter !== 'all'
               ? isTrailingOddFilteredCard
-                ? 'lg:col-span-12'
-                : 'lg:col-span-6'
+                ? `lg:col-span-12 ${wideScreenSpan}`
+                : `lg:col-span-6 ${wideScreenSpan}`
               : item.gridSpan === 'full'
-                ? 'lg:col-span-12'
+                ? `lg:col-span-12 ${wideScreenSpan}`
                 : item.gridSpan === 'wide'
-                  ? 'lg:col-span-7'
-                  : 'lg:col-span-5';
+                  ? `lg:col-span-7 ${wideScreenSpan}`
+                  : `lg:col-span-5 ${wideScreenSpan}`;
 
           return (
             <GlassCard
