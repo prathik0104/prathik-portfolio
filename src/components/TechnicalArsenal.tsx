@@ -20,7 +20,7 @@ export function TechnicalArsenal() {
             Technical Skills &amp; Core Capabilities
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-            Core programming languages, machine learning frameworks, business intelligence tools, and strategic strengths.
+            Core programming languages, analytics &amp; spend governance capabilities, AI/ML frameworks, and full-stack tools &amp; platforms.
           </p>
         </div>
       </div>
@@ -37,7 +37,7 @@ export function TechnicalArsenal() {
                 </h3>
               </div>
               <span className="font-mono text-xs tabular-nums text-[#A1A1AA]">
-                0{module.skills.length} skills
+                {String(module.skills.length).padStart(2, '0')} skills
               </span>
             </div>
 

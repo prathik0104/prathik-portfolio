@@ -20,17 +20,19 @@ import {
   resolveNavAction,
 } from './portfolioLogic';
 
-test('work items include 4 projects and 2 peer-reviewed publications with verified GitHub repos', () => {
+test('work items include 5 projects and 2 peer-reviewed publications with verified GitHub repos', () => {
   const counts = getWorkCounts(WORK_ITEMS);
-  assert.equal(counts.all, 6);
-  assert.equal(counts.project, 4);
+  assert.equal(counts.all, 7);
+  assert.equal(counts.project, 5);
   assert.equal(counts.publication, 2);
 
   const auditor = findWorkItemById(WORK_ITEMS, 'hiliving-ai-auditor');
   const roi = findWorkItemById(WORK_ITEMS, 'hiliving-marketing-roi');
+  const billing = findWorkItemById(WORK_ITEMS, 'hiliving-marketing-billing');
   assert.equal(auditor?.githubUrl, 'https://github.com/prathik0104/Hiliving-AI-Auditor');
   assert.equal(roi?.githubUrl, 'https://github.com/prathik0104/hiliving-marketing-roi');
-  assert.equal(RESUME_FILE.url, '/assets/aistudio/PRATHIK_RESUME_58a17897.pdf');
+  assert.equal(billing?.githubUrl, 'https://github.com/prathik0104/Hiliving-Marketing-Billing');
+  assert.equal(RESUME_FILE.url, '/assets/aistudio/PRATHIK_RESUME_2f6dda5e.pdf');
 });
 
 test('filterWorkItems filters accurately by category', () => {
@@ -38,13 +40,13 @@ test('filterWorkItems filters accurately by category', () => {
   const publications = filterWorkItems(WORK_ITEMS, 'publication');
   const all = filterWorkItems(WORK_ITEMS, 'all');
 
-  assert.equal(projects.length, 4);
+  assert.equal(projects.length, 5);
   assert.ok(projects.every((item) => item.category === 'project'));
 
   assert.equal(publications.length, 2);
   assert.ok(publications.every((item) => item.category === 'publication'));
 
-  assert.equal(all.length, 6);
+  assert.equal(all.length, 7);
 });
 
 test('findWorkItemById returns matching item or null', () => {

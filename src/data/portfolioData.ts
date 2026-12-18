@@ -3,6 +3,7 @@ export type WorkCategory = 'project' | 'publication';
 export type DiagramType =
   | 'ai-voice-auditor'
   | 'marketing-roi-funnel'
+  | 'marketing-billing-erp'
   | 'hr-people-analytics'
   | 'legal-agentic-rag'
   | 'ijert-legal-paper'
@@ -24,7 +25,7 @@ export interface WorkItem {
   keyOutcomes: string[];
   citation?: string;
   diagramType: DiagramType;
-  gridSpan: 'wide' | 'standard';
+  gridSpan: 'full' | 'wide' | 'standard';
 }
 
 export interface ExperiencePillar {
@@ -93,7 +94,7 @@ export interface ContactChannel {
 }
 
 export const RESUME_FILE = {
-  url: '/assets/aistudio/PRATHIK_RESUME_58a17897.pdf',
+  url: '/assets/aistudio/PRATHIK_RESUME_2f6dda5e.pdf',
   downloadName: 'PRATHIK_S_Resume.pdf',
 } as const;
 
@@ -102,12 +103,12 @@ export const HERO_DATA = {
   name: 'PRATHIK S',
   headline: 'Engineering AI Systems, Business Intelligence & Scalable Products.',
   subHeadline:
-    'B.Tech Computer Science (AI & ML) graduate building enterprise BI dashboards, AI-driven automation workflows, and executive analytics tools—translating complex operational data into actionable business strategy.',
+    'B.Tech Computer Science (AI & ML) graduate building enterprise BI dashboards, AI-driven automation workflows, and finance-ops analytics web apps—translating complex operational and spend data into actionable business strategy.',
   careerObjective:
-    'B.Tech graduate in Computer Science and Engineering (AI & ML) with proven experience building enterprise BI dashboards, AI-driven automation workflows, and executive analytics tools. Skilled in Python, SQL, and Power BI to translate complex operational data into actionable business strategy. Seeking roles in Business & Data Analytics, Product Management, or AI Strategy & Operations to drive measurable revenue growth, workflow efficiency, and data-backed decision-making.',
+    'B.Tech graduate in Computer Science and Engineering (AI & ML) with hands-on experience building enterprise BI dashboards, AI-driven automation workflows, and finance-ops analytics web apps. Skilled in Python, SQL, and Power BI to translate complex operational and spend data into actionable business strategy. Seeking roles in Business & Data Analytics, Product Management, or AI Strategy & Operations to drive measurable revenue growth, workflow efficiency, and data-backed decision-making.',
   highlights: [
     { value: '8.73 / 10', label: 'B.Tech CSE (AI & ML) GPA' },
-    { value: '04', label: 'Production AI & BI Projects' },
+    { value: '05', label: 'Production AI & BI Projects' },
     { value: '02', label: 'Peer-Reviewed Publications' },
     { value: '1,000+', label: 'Symposium Participants Led' },
   ],
@@ -121,20 +122,20 @@ export const WORK_ITEMS: WorkItem[] = [
     title: 'Multimodal AI Voice Auditing & Pre-Sales Conversion Intelligence Platform',
     subtitle: 'HiLiving AI Auditor — Automated Call Intelligence & CRM Attribution',
     year: '2026',
-    venueOrContext: 'HiLiving Projects · AI Products & Pre-Sales Automation',
+    venueOrContext: 'HiLiving Projects · AI Products & Automation',
     badgeText: 'OPEN SOURCE',
     githubUrl: 'https://github.com/prathik0104/Hiliving-AI-Auditor',
     techStack: ['Python', 'Streamlit', 'Gemini API', 'Google Sheets', 'Multimodal OCR'],
     summary:
-      'Developed an automated call auditing system for HiLiving Projects using Python, Streamlit, and the Gemini API to analyze multi-lingual pre-sales recordings (Tamil, Tanglish, English) and classify commercial lead intent.',
+      'Engineered a Gemini-powered call auditing pipeline analyzing Tamil, Tanglish, and English recordings to classify commercial lead intent, linked with CRM telephony logs and register OCR via Google Sheets for calls-to-visit tracking.',
     architectureNotes: [
-      'Built a multi-lingual Gemini API voice auditing pipeline classifying Tamil, Tanglish, and English pre-sales calls for sentiment and commercial lead intent.',
-      'Integrated CRM telephony logs with daily ground conversion metrics (site visits and bookings) via Google Sheets and multimodal register OCR to track agent-level calls-to-visit ratios.',
-      'Engineered an interactive Streamlit analytics workspace featuring role-based access control, dynamic KPI leaderboards, and automated Excel reporting for sales leadership.',
+      'Engineered a multi-lingual Gemini API voice auditing pipeline classifying Tamil, Tanglish, and English pre-sales calls for commercial lead intent and sentiment.',
+      'Linked CRM telephony logs with daily register OCR conversion records via Google Sheets for end-to-end calls-to-visit tracking.',
+      'Built a Streamlit analytics dashboard featuring Role-Based Access Control (RBAC), KPI leaderboards, and automated Excel exports for sales leadership.',
     ],
     keyOutcomes: [
-      'Automated end-to-end pre-sales call sentiment auditing and commercial lead qualification across multi-lingual voice logs.',
-      'Connected CRM telephony activity directly to ground site-visit and booking registers via multimodal OCR.',
+      'Automated end-to-end pre-sales call sentiment auditing and commercial lead qualification across multilingual voice logs.',
+      'Connected CRM telephony logs directly to site-visit register OCR via Google Sheets for calls-to-visit attribution.',
       'Delivered role-based KPI leaderboards and automated Excel exports for sales leadership.',
     ],
     diagramType: 'ai-voice-auditor',
@@ -147,52 +148,78 @@ export const WORK_ITEMS: WorkItem[] = [
     title: 'Real Estate Marketing ROI & Multi-Project Funnel Analytics Platform',
     subtitle: 'Client-Side Unit Economics & Agency Benchmarking App',
     year: '2026',
-    venueOrContext: 'HiLiving Projects · Business Intelligence & Analytics Apps',
+    venueOrContext: 'HiLiving Projects · BI & Analytics Web Apps',
     badgeText: 'OPEN SOURCE',
     githubUrl: 'https://github.com/prathik0104/hiliving-marketing-roi',
     techStack: ['React', 'TypeScript', 'Recharts', 'SheetJS', 'Unit Economics'],
     summary:
-      'Built an interactive, client-side React and TypeScript analytics web application for HiLiving Projects using Recharts and SheetJS to evaluate multi-agency ad spend against site visits and bookings.',
+      'Built a client-side React/TypeScript web app (Recharts, SheetJS) evaluating multi-agency ad spend against site visits and bookings across five developments.',
     architectureNotes: [
-      'Implemented instant client-side Excel ingestion via SheetJS, eliminating manual spreadsheet preprocessing delays.',
-      'Designed dynamic Recharts conversion funnel visualizations and unit-economics scorecards tracking Cost Per Lead (CPL), Cost Per Site Visit (CPSV), and Cost Per Booking (CPB) across real estate developments.',
-      'Automated multi-agency channel efficiency benchmarking to guide data-backed campaign budget allocation.',
+      'Implemented instant client-side Excel ingestion via SheetJS across five real estate developments without server preprocessing overhead.',
+      'Designed dynamic Recharts conversion funnel charts and unit-economics scorecards tracking Cost Per Lead (CPL), Cost Per Site Visit (CPSV), and Cost Per Booking (CPB).',
+      'Automated multi-agency channel efficiency benchmarking to optimize campaign budget allocation.',
     ],
     keyOutcomes: [
-      'Replaced fragmented spreadsheet reporting with instant Excel upload and automated funnel benchmarking.',
-      'Standardized unit-economics scorecards (CPL, CPSV, CPB) across agencies and developments.',
-      'Empowered leadership to reallocate campaign spend based on verified site-visit and booking conversion efficiency.',
+      'Evaluated multi-agency ad spend against site visits and bookings across five developments in real time.',
+      'Standardized unit-economics scorecards (CPL, CPSV, CPB) with instant Excel ingestion and automated channel benchmarking.',
+      'Empowered leadership to reallocate campaign spend based on verified conversion efficiency.',
     ],
     diagramType: 'marketing-roi-funnel',
     gridSpan: 'standard',
   },
   {
-    id: 'enterprise-hr-analytics',
+    id: 'hiliving-marketing-billing',
     indexLabel: '03 /',
+    category: 'project',
+    title: 'Marketing Billing & Agency Scorecard (AP & Spend Governance ERP)',
+    subtitle: 'Zero-Cost Serverless AP Ledger & Two-Way Google Sheets Sync',
+    year: '2026',
+    venueOrContext: 'HiLiving Projects · Finance Ops & AP Automation',
+    badgeText: 'OPEN SOURCE',
+    githubUrl: 'https://github.com/prathik0104/Hiliving-Marketing-Billing',
+    techStack: ['React', 'Vite', 'Apps Script REST API', 'Google Sheets', 'Vercel'],
+    summary:
+      'Architected a zero-cost serverless web app (React, Vite, Vercel) synced two-way with Google Sheets via Apps Script REST API as a 22-column SSOT ledger for AP reconciliation across Grand Total, Advance Paid, Balance/Partial, and On-Hold statuses with UTR, GST/TDS, and exception tracking.',
+    architectureNotes: [
+      'Architected a zero-cost serverless React, Vite, and Vercel finance-ops platform backed by a 22-column Single Source of Truth (SSOT) Google Sheets ledger via Apps Script REST API.',
+      'Built bidirectional two-way AP reconciliation workflows tracking Grand Total, Advance Paid, Balance/Partial, and On-Hold invoice states alongside UTR references, GST/TDS deductions, and exception flags.',
+      'Implemented real-time KPI scorecards with Project, Cost Centre, and Date-Basis filtering for executive spend visibility and cash-flow tracking.',
+    ],
+    keyOutcomes: [
+      'Replaced fragmented Excel billing trackers with a two-way synced 22-column SSOT AP governance ledger.',
+      'Enabled real-time executive spend visibility across UTR, GST/TDS deductions, advance/partial settlements, and exception queues.',
+      'Delivered Project, Cost Centre, and Date-Basis KPI scorecards for accurate cash-flow tracking at zero infrastructure cost.',
+    ],
+    diagramType: 'marketing-billing-erp',
+    gridSpan: 'wide',
+  },
+  {
+    id: 'enterprise-hr-analytics',
+    indexLabel: '04 /',
     category: 'project',
     title: 'Enterprise HR & Compensation People Analytics Dashboard',
     subtitle: 'Multi-Page Power BI MIS & Centralized Workforce Pipeline',
     year: '2026',
     venueOrContext: 'HiLiving Projects · Enterprise Business Intelligence',
-    techStack: ['Power BI', 'MIS Reporting', 'Data Pipelines', 'Compliance Analytics'],
+    techStack: ['Power BI', 'MIS Reporting', 'Cost Centre Allocation', 'Compliance Analytics'],
     summary:
-      'Developed a multi-page interactive Power BI dashboard for HiLiving Projects consolidating organizational headcount, departmental hierarchies, and payroll compensation distributions for executive leadership.',
+      'Developed a multi-page Power BI dashboard consolidating headcount, departmental hierarchies, payroll compensation, statutory compliance, and attrition MIS reporting for leadership.',
     architectureNotes: [
       'Modeled organizational headcount, departmental reporting hierarchies, and payroll compensation bands in a unified multi-page Power BI semantic layer.',
       'Automated statutory compliance tracking, employee attrition trend analysis, and Management Information System (MIS) reporting across operational units.',
-      'Digitized manual onboarding and operational record workflows into centralized data pipelines to eliminate duplicate entry.',
+      'Centralized workforce and onboarding records to eliminate duplicate manual reporting cycles.',
     ],
     keyOutcomes: [
-      'Consolidated executive visibility across headcount, departmental hierarchies, and compensation distributions.',
-      'Automated statutory compliance checks and attrition trend monitoring across business units.',
-      'Eliminated duplicate manual entry and accelerated recurring MIS reporting turnaround.',
+      'Consolidated executive visibility across headcount, departmental hierarchies, and payroll compensation distributions.',
+      'Automated statutory compliance checks and attrition MIS reporting for leadership.',
+      'Accelerated recurring people-analytics reporting turnaround across operational units.',
     ],
     diagramType: 'hr-people-analytics',
     gridSpan: 'standard',
   },
   {
     id: 'agentic-legal-framework',
-    indexLabel: '04 /',
+    indexLabel: '05 /',
     category: 'project',
     title: 'Agentic AI Framework for Legal Assistance & Judicial Navigation',
     subtitle: 'Autonomous RAG Orchestration & Multi-Language Legal Guidance',
@@ -216,7 +243,7 @@ export const WORK_ITEMS: WorkItem[] = [
   },
   {
     id: 'pub-ijert-2026',
-    indexLabel: '05 /',
+    indexLabel: '06 /',
     category: 'publication',
     title: 'Agentic AI For Legal Assistance',
     subtitle: 'International Journal of Engineering Research & Technology (IJERT)',
@@ -242,7 +269,7 @@ export const WORK_ITEMS: WorkItem[] = [
   },
   {
     id: 'pub-scopus-aip-2025',
-    indexLabel: '06 /',
+    indexLabel: '07 /',
     category: 'publication',
     title:
       'Multi-Model Approach: Combining Ensemble Regression and Deep Learning for Movie Revenue Estimation',
@@ -265,7 +292,7 @@ export const WORK_ITEMS: WorkItem[] = [
     citation:
       'Prathik S, "Multi-Model Approach: Combining Ensemble Regression and Deep Learning for Movie Revenue Estimation," AIP Conference Proceedings — ICCETSP (Scopus-Indexed), 2025.',
     diagramType: 'scopus-aip-paper',
-    gridSpan: 'wide',
+    gridSpan: 'full',
   },
 ];
 
@@ -278,24 +305,24 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     location: 'Chennai, India',
     pillars: [
       {
-        title: 'Business Intelligence & Analytics Apps',
+        title: 'BI & Analytics Web Apps',
         detail:
-          'Built Power BI dashboards for Pre-Sales, Finance, and HR, alongside a React-based Marketing ROI web app to automate campaign funnel benchmarking and unit-economics (CPL, CPSV, CPB) tracking across agencies.',
+          'Built Power BI dashboards (Pre-Sales, Finance, HR) and a React Marketing ROI app tracking CPL, CPSV, and CPB across five real estate developments.',
       },
       {
-        title: 'AI Products & Pre-Sales Automation',
+        title: 'Finance Ops & AP Automation',
         detail:
-          'Built the HiLiving AI Auditor app (Python, Streamlit, Gemini API) to automate pre-sales call sentiment auditing and lead qualification, while optimizing corporate website UI and chatbot workflows.',
+          'Architected a zero-cost Marketing Billing & Agency Scorecard (React, Vite, Apps Script) replacing Excel trackers with two-way synced advance, partial, and UTR reconciliation.',
       },
       {
-        title: 'Process Automation',
+        title: 'AI Products & Automation',
         detail:
-          'Streamlined cross-departmental operations by building Python automation scripts and Excel pipelines to clean data and accelerate reporting turnaround.',
+          'Built the HiLiving AI Auditor (Python, Streamlit, Gemini API) for multilingual call auditing and lead qualification, plus Python/Excel pipelines accelerating reporting.',
       },
       {
         title: 'C-Suite Strategic Research',
         detail:
-          "Performed market research and competitor analytics directly for the Managing Director's office to support business development and project positioning.",
+          "Delivered market research and competitor analytics for the Managing Director's office to guide business development and project positioning.",
       },
     ],
   },
@@ -306,9 +333,7 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     period: 'Jan 2025 – Feb 2025',
     location: 'Chennai, India',
     bullets: [
-      'Supported strategic initiatives through market research, competitor analysis, and business reporting.',
-      'Assisted in preparing investor decks, performance dashboards, and tracking key business metrics.',
-      'Collaborated with cross-functional teams to streamline operations and ensure timely project execution.',
+      'Conducted market research, competitor analysis, and KPI reporting for investor decks and performance dashboards.',
     ],
   },
 ];
@@ -341,8 +366,9 @@ export const SKILL_MODULES: SkillModule[] = [
   {
     id: 'languages-data',
     indexLabel: '01 /',
-    category: 'Languages & Libraries',
-    description: 'Data cleaning, analytical scripting, and relational querying for production reporting pipelines.',
+    category: 'Languages & Data',
+    description:
+      'Data cleaning, analytical scripting, relational querying, and advanced spreadsheet modeling for reporting pipelines.',
     skills: [
       {
         name: 'Python',
@@ -360,11 +386,52 @@ export const SKILL_MODULES: SkillModule[] = [
         name: 'Pandas',
         application: 'Dataframe cleaning pipelines replacing manual spreadsheet reconciliation across departments.',
       },
+      {
+        name: 'Microsoft Excel (Advanced)',
+        application: 'Automated financial/operational pipelines, SheetJS ingestion, and structured KPI models.',
+      },
+    ],
+  },
+  {
+    id: 'analytics-bi',
+    indexLabel: '02 /',
+    category: 'Analytics & BI',
+    description:
+      'Enterprise business intelligence, executive KPI scorecards, AP reconciliation, and spend governance reporting.',
+    skills: [
+      {
+        name: 'Power BI',
+        application: 'Multi-page Pre-Sales, Finance, and Enterprise HR people analytics dashboards.',
+      },
+      {
+        name: 'KPI Scorecards',
+        application: 'Real-time unit-economics (CPL, CPSV, CPB) and cash-flow scorecards across developments.',
+      },
+      {
+        name: 'AP Reconciliation',
+        application: 'Two-way invoice ledger governance tracking Grand Total, Advance Paid, Balance/Partial, UTR & GST/TDS.',
+      },
+      {
+        name: 'Cost Centre Allocation',
+        application: 'Project, Cost Centre, and Date-Basis filtering for executive marketing spend visibility.',
+      },
+      {
+        name: 'Spend Governance',
+        application: 'Agency billing controls, exception tracking, and multi-channel ROI allocation.',
+      },
+      {
+        name: 'MIS Reporting',
+        application: 'Automated statutory compliance, attrition trend, and operational MIS packs for leadership.',
+      },
+      {
+        name: 'CRM Analytics',
+        application: 'Pre-sales telephony attribution linked to ground site-visit conversion metrics.',
+      },
     ],
   },
   {
     id: 'ai-ml',
-    indexLabel: '02 /',
+    indexLabel: '03 /',
     category: 'AI & Machine Learning',
     description: 'End-to-end intelligent systems from multimodal voice auditing to grounded LLM agents.',
     skills: [
@@ -382,55 +449,60 @@ export const SKILL_MODULES: SkillModule[] = [
       },
       {
         name: 'LLMs',
-        application: 'Gemini API voice auditing, enterprise prompt frameworks, and legal drafting assistants.',
+        application: 'Agentic workflows, legal drafting assistants, and enterprise prompt frameworks.',
       },
       {
-        name: 'Retrieval-Augmented Generation (RAG)',
+        name: 'RAG',
         application: 'Grounded statute and procedure retrieval engine published in IJERT (2026).',
       },
-    ],
-  },
-  {
-    id: 'bi-viz',
-    indexLabel: '03 /',
-    category: 'BI & Visualization',
-    description: 'Executive intelligence systems engineered to automate recurring operational and marketing reporting.',
-    skills: [
       {
-        name: 'Power BI',
-        application: 'Multi-page Pre-Sales, Finance, and Enterprise HR people analytics dashboards.',
-      },
-      {
-        name: 'MS Excel (Advanced)',
-        application: 'Automated financial/operational data pipelines, SheetJS ingestion, and structured KPI models.',
-      },
-      {
-        name: 'Dynamic Dashboards',
-        application: 'React + Recharts Marketing ROI funnels and Streamlit pre-sales leaderboards.',
+        name: 'Gemini API',
+        application: 'Multimodal pre-sales audio auditing, register OCR, and commercial lead qualification.',
       },
     ],
   },
   {
-    id: 'core-strengths',
+    id: 'tools-platforms',
     indexLabel: '04 /',
-    category: 'Core Strengths',
-    description: 'Strategic communication and organizational leadership bridging engineering with executives.',
+    category: 'Tools & Platforms',
+    description:
+      'Production web engineering, interactive BI visualization libraries, serverless APIs, and cloud deployment.',
     skills: [
       {
-        name: 'Analytical Thinking',
-        application: 'Unit-economics modeling (CPL, CPSV, CPB), market research, and competitor benchmarking.',
+        name: 'React (Vite, Tailwind CSS)',
+        application: 'Zero-cost serverless AP Governance ERP and client-side Marketing ROI analytics web apps.',
       },
       {
-        name: 'Critical Reasoning',
-        application: 'Evaluating multi-model trade-offs, research methodology, and business positioning.',
+        name: 'TypeScript',
+        application: 'Type-safe analytical UI components, financial state modeling, and ledger pipelines.',
       },
       {
-        name: 'Cross-Functional Communication',
-        application: 'Aligning Pre-Sales, Finance, HR, and technical teams around unified BI & AI workflows.',
+        name: 'Recharts',
+        application: 'Interactive conversion funnel charts and multi-agency ROI benchmarking graphs.',
       },
       {
-        name: 'Leadership',
-        application: 'Led 1,000+ participant national symposium, 200+ member tech club, and CSI SRMIST chapter.',
+        name: 'SheetJS',
+        application: 'Instant client-side Excel ingestion and automated workbook export generation.',
+      },
+      {
+        name: 'Streamlit',
+        application: 'HiLiving AI Auditor analytics interface featuring RBAC and KPI leaderboards.',
+      },
+      {
+        name: 'Google Sheets & Apps Script REST API',
+        application: 'Two-way synced 22-column SSOT database and automated CRM register integration.',
+      },
+      {
+        name: 'Vercel',
+        application: 'Zero-cost production deployment and continuous delivery for analytics web applications.',
+      },
+      {
+        name: 'Git',
+        application: 'Version-controlled engineering workflows across AI, BI, and finance-ops repositories.',
+      },
+      {
+        name: 'GitHub',
+        application: 'Open-source and internal production code hosting for HiLiving AI & Analytics systems.',
       },
     ],
   },

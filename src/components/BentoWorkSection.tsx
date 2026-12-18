@@ -46,7 +46,7 @@ export function BentoWorkSection({
             Featured Projects &amp; Peer-Reviewed Publications
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-            Production AI auditing platforms, real estate Marketing ROI apps, Power BI people analytics, and peer-reviewed research. Select any card to inspect the full case study or open its repository.
+            Production AI auditing platforms, real estate Marketing ROI apps, serverless AP spend governance ERPs, Power BI people analytics, and peer-reviewed research. Select any card to inspect the full case study or open its repository.
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export function BentoWorkSection({
               >
                 {tab.label}{' '}
                 <span className="ml-1 font-mono text-[11px] tabular-nums opacity-75">
-                  0{tab.count}
+                  {String(tab.count).padStart(2, '0')}
                 </span>
               </button>
             );
@@ -86,13 +86,22 @@ export function BentoWorkSection({
         data-testid="bento-work-grid"
         className="grid grid-cols-1 gap-6 lg:grid-cols-12"
       >
-        {visibleItems.map((item) => {
+        {visibleItems.map((item, idx) => {
+          const isTrailingOddFilteredCard =
+            activeFilter !== 'all' &&
+            visibleItems.length % 2 === 1 &&
+            idx === visibleItems.length - 1;
+
           const spanClass =
             activeFilter !== 'all'
-              ? 'lg:col-span-6'
-              : item.gridSpan === 'wide'
-                ? 'lg:col-span-7'
-                : 'lg:col-span-5';
+              ? isTrailingOddFilteredCard
+                ? 'lg:col-span-12'
+                : 'lg:col-span-6'
+              : item.gridSpan === 'full'
+                ? 'lg:col-span-12'
+                : item.gridSpan === 'wide'
+                  ? 'lg:col-span-7'
+                  : 'lg:col-span-5';
 
           return (
             <GlassCard

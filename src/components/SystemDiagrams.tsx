@@ -245,6 +245,138 @@ export function SystemDiagram({ type, expanded = false }: SystemDiagramProps) {
     );
   }
 
+  if (type === 'marketing-billing-erp') {
+    return (
+      <div
+        className={`relative w-full ${heightClass} overflow-hidden rounded-xl border border-white/[0.07] bg-[#0B0B0E]/80`}
+      >
+        <svg
+          viewBox="0 0 520 190"
+          className="h-full w-full"
+          role="img"
+          aria-label="Architecture diagram of Marketing Billing and Agency Scorecard AP & Spend Governance ERP synced two-way with Google Sheets"
+        >
+          <defs>
+            <pattern id="grid-billing" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path
+                d="M 20 0 L 0 0 0 20"
+                fill="none"
+                stroke="rgba(255,255,255,0.035)"
+                strokeWidth="0.75"
+              />
+            </pattern>
+            <linearGradient id="stroke-billing" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.34)" />
+              <stop offset="50%" stopColor="rgba(255,255,255,0.82)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0.38)" />
+            </linearGradient>
+          </defs>
+
+          <rect width="520" height="190" fill="url(#grid-billing)" />
+
+          {/* Two-way sync lines */}
+          <path d="M 142 86 L 186 86" fill="none" stroke="url(#stroke-billing)" strokeWidth="1.3" />
+          <path d="M 142 104 L 186 104" fill="none" stroke="rgba(255,255,255,0.38)" strokeWidth="1.2" strokeDasharray="3 3" />
+          <path d="M 334 76 C 354 76, 356 48, 374 48" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" />
+          <path d="M 334 95 L 374 95" fill="none" stroke="url(#stroke-billing)" strokeWidth="1.3" />
+          <path d="M 334 114 C 354 114, 356 142, 374 142" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" />
+
+          {/* Left: React + Vite App */}
+          <g transform="translate(16, 42)">
+            <rect width="126" height="106" rx="10" fill="rgba(24,24,27,0.92)" stroke="rgba(255,255,255,0.22)" />
+            <text x="12" y="23" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              SERVERLESS UI
+            </text>
+            <text x="12" y="42" fill="#FAFAFA" fontSize="10.5" fontFamily="Plus Jakarta Sans" fontWeight="700">
+              React · Vite
+            </text>
+            <line x1="12" y1="52" x2="114" y2="52" stroke="rgba(255,255,255,0.1)" />
+            <text x="12" y="69" fill="#D4D4D8" fontSize="8" fontFamily="JetBrains Mono">
+              KPI Scorecards
+            </text>
+            <text x="12" y="84" fill="#A1A1AA" fontSize="7.5" fontFamily="JetBrains Mono">
+              Project · Cost Centre
+            </text>
+            <text x="12" y="97" fill="#8E8E98" fontSize="7.8" fontFamily="JetBrains Mono">
+              Vercel Edge Host
+            </text>
+          </g>
+
+          {/* Center: Apps Script REST + 22-Col SSOT */}
+          <g transform="translate(184, 38)">
+            <rect
+              width="148"
+              height="114"
+              rx="12"
+              fill="rgba(39,39,42,0.56)"
+              stroke="rgba(255,255,255,0.38)"
+              strokeWidth="1.2"
+            />
+            <rect
+              x="8"
+              y="8"
+              width="132"
+              height="98"
+              rx="8"
+              fill="rgba(18,18,21,0.78)"
+              stroke="rgba(255,255,255,0.1)"
+            />
+            <circle cx="128" cy="20" r="3" fill="#FAFAFA" fillOpacity="0.85" />
+            <text x="16" y="25" fill="#A1A1AA" fontSize="7.8" fontFamily="JetBrains Mono">
+              2-WAY APPS SCRIPT
+            </text>
+            <text x="16" y="45" fill="#FAFAFA" fontSize="11" fontFamily="Plus Jakarta Sans" fontWeight="700">
+              22-Col SSOT
+            </text>
+            <text x="16" y="62" fill="#D4D4D8" fontSize="8" fontFamily="JetBrains Mono">
+              Google Sheets REST
+            </text>
+            <text x="16" y="77" fill="#A1A1AA" fontSize="7.8" fontFamily="JetBrains Mono">
+              UTR · GST / TDS Rules
+            </text>
+            <text x="16" y="92" fill="#8E8E98" fontSize="7.8" fontFamily="JetBrains Mono">
+              Zero-Cost ERP Sync
+            </text>
+          </g>
+
+          {/* Right: AP Reconciliation Buckets */}
+          <g transform="translate(374, 26)">
+            <rect width="128" height="40" rx="8" fill="rgba(24,24,27,0.9)" stroke="rgba(255,255,255,0.18)" />
+            <text x="12" y="18" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              Grand Total &amp; Adv
+            </text>
+            <text x="12" y="31" fill="#8E8E98" fontSize="8" fontFamily="JetBrains Mono">
+              Advance Paid Audit
+            </text>
+          </g>
+
+          <g transform="translate(374, 75)">
+            <rect width="128" height="40" rx="8" fill="rgba(39,39,42,0.75)" stroke="rgba(255,255,255,0.32)" />
+            <text x="12" y="18" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              Balance / On-Hold
+            </text>
+            <text x="12" y="31" fill="#A1A1AA" fontSize="8" fontFamily="JetBrains Mono">
+              Exception Tracking
+            </text>
+          </g>
+
+          <g transform="translate(374, 124)">
+            <rect width="128" height="40" rx="8" fill="rgba(24,24,27,0.9)" stroke="rgba(255,255,255,0.18)" />
+            <text x="12" y="18" fill="#FAFAFA" fontSize="9.5" fontFamily="Plus Jakarta Sans" fontWeight="600">
+              Spend Governance
+            </text>
+            <text x="12" y="31" fill="#8E8E98" fontSize="8" fontFamily="JetBrains Mono">
+              Cash-Flow Visibility
+            </text>
+          </g>
+
+          <circle cx="159" cy="86" r="2.5" fill="#FAFAFA" />
+          <circle cx="353" cy="95" r="2.5" fill="#FAFAFA" />
+        </svg>
+      </div>
+    );
+  }
+
   if (type === 'hr-people-analytics') {
     return (
       <div
@@ -686,13 +818,13 @@ export function HeroArchitectureSchematic() {
     },
     bi: {
       index: 'LAYER 02',
-      title: 'Business Intelligence & Analytics Apps',
-      detail: 'React + Recharts Marketing ROI funnels, Power BI HR/Finance dashboards & SQL.',
+      title: 'BI, Marketing ROI & AP Governance',
+      detail: 'React Marketing ROI funnels, serverless 22-col AP Billing ERP, Power BI HR/Finance & SQL.',
     },
     strategy: {
       index: 'LAYER 03',
-      title: 'C-Suite & Corporate Affairs',
-      detail: 'MD Office market research, agency unit economics (CPL, CPSV, CPB) & AI adoption.',
+      title: 'C-Suite Strategy & Finance Ops',
+      detail: 'MD Office market research, unit economics (CPL, CPSV, CPB) & spend governance.',
     },
   };
 
@@ -781,10 +913,10 @@ export function HeroArchitectureSchematic() {
               stroke={activeLayer === 'bi' ? 'rgba(255,255,255,0.42)' : 'rgba(255,255,255,0.12)'}
             />
             <text x="82" y="106" fill="#FAFAFA" fontSize="11" fontFamily="Plus Jakarta Sans" fontWeight="600">
-              02 / BI &amp; Marketing Analytics Apps
+              02 / BI, ROI &amp; AP Billing ERP
             </text>
             <text x="82" y="122" fill="#A1A1AA" fontSize="8.8" fontFamily="JetBrains Mono">
-              Power BI · React · Recharts · SQL
+              Power BI · React · Apps Script · SQL
             </text>
           </g>
 
@@ -813,10 +945,10 @@ export function HeroArchitectureSchematic() {
               }
             />
             <text x="82" y="174" fill="#FAFAFA" fontSize="11" fontFamily="Plus Jakarta Sans" fontWeight="600">
-              03 / C-Suite Strategy &amp; Product Ops
+              03 / C-Suite Strategy &amp; Finance Ops
             </text>
             <text x="82" y="190" fill="#A1A1AA" fontSize="8.8" fontFamily="JetBrains Mono">
-              MD Office Research · Unit Economics
+              Spend Governance · Unit Economics
             </text>
           </g>
         </svg>
